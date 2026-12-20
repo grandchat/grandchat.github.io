@@ -1,0 +1,109 @@
+:root {
+  --ink: #203c34;
+  --green: #1b6954;
+  --edge: #d4e2db;
+  --width: 65rem;
+  --side: clamp(1.2rem, 5vw, 4rem);
+  scroll-padding-top: 1.5rem;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #fcfdfb;
+  font: 1rem/1.85 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  overflow-wrap: anywhere;
+}
+header {
+  padding: 1.4rem max(var(--side), (100% - var(--width)) / 2) 2.7rem;
+  background:
+    radial-gradient(circle at 78% 55%, #fffef3 0, #fffdf2 2.8rem, #ffefd296 3.1rem, transparent 10rem),
+    radial-gradient(ellipse 82% 175% at 22% -32%, transparent 84%, #fffef561 90%, #fffdf3aa 91%, transparent 94%),
+    linear-gradient(112deg, #e7f2ed, #e6ecdf 58%, #fbefdc);
+}
+header nav, footer, .brand { display: flex; align-items: center; flex-wrap: wrap }
+header nav { column-gap: clamp(1rem, 4vw, 2rem); row-gap: .75rem }
+.brand { font-size: 1.3rem; letter-spacing: .08em; font-weight: 600; margin-right: auto; gap: .7rem }
+.brand img { border-radius: 23%; box-shadow: 0 2px 9px #24433621 }
+h1, h2 { line-height: 1.45; font-weight: 600; margin: 0 }
+h1 { font-size: clamp(2rem, 5vw, 2.9rem); margin: 2.7rem 0 .35rem; letter-spacing: .04em }
+p { margin: .8rem 0 }
+header p { max-width: 62%; margin: 0; color: #3e5a50 }
+a { color: var(--green); text-underline-offset: .25em }
+a:hover { color: #103c32 }
+header a { padding: .5rem 0; color: var(--ink); text-decoration: none }
+header a:hover, header a[aria-current] { text-decoration: underline; text-underline-offset: .5rem }
+header a[aria-current] { font-weight: 600 }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 4px }
+main, footer { max-width: var(--width); margin: 0 max(var(--side), (100% - var(--width)) / 2) }
+main { display: grid; gap: clamp(2rem, 5vw, 4rem); padding: 3rem 0; align-items: start }
+.support { grid-template-columns: minmax(0, 1fr) 21rem }
+h2 { font-size: 1.32rem }
+.support section h2 { margin-bottom: 1rem }
+details { border-bottom: 1px solid var(--edge) }
+summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .8rem;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1.08rem;
+  padding: 1.15rem 0;
+  line-height: 1.65;
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none }
+summary::after { content: ""; flex: none; width: .55rem; height: .55rem; margin-right: .35rem;
+  border: solid var(--green); border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-.18rem) }
+details[open] summary::after { transform: rotate(225deg) translateY(-.16rem) }
+summary:hover, details[open] summary { color: var(--green) }
+details p { margin: 0 0 1rem; color: #425950 }
+details p:last-child { margin-bottom: 1.5rem }
+.contact { padding: 1.65rem; background: linear-gradient(145deg, #e9f4ee, #f2f5ea); border-radius: 1.4rem }
+.contact p { margin: 1rem 0 }
+.email {
+  display: block;
+  padding: .7rem .4rem;
+  background: #206651;
+  color: white;
+  text-decoration: none;
+  text-align: center;
+  font-weight: 500;
+  border-radius: .8rem;
+}
+.email:hover { color: white; background: #134c3d }
+.policy { grid-template-columns: 17rem minmax(0, 1fr) }
+.policy nav { position: sticky; top: 1.5rem; max-height: calc(100vh - 3rem); overflow: auto; padding: .25rem }
+.policy ol { padding-left: 1.45rem; margin: .75rem 0 0 }
+.policy li::marker { color: #55776b }
+.policy nav a { display: inline-block; padding: .32rem 0 }
+article { font-size: 1.0625rem }
+article p:first-child { margin-top: 0 }
+article h2 { margin-top: 2rem; padding-top: 1.6rem; border-top: 1px solid var(--edge) }
+article h2:target { color: var(--green) }
+footer { gap: .8rem 1.5rem; border-top: 1px solid var(--edge); padding: 1.6rem 0 2.5rem; justify-content: space-between }
+@media (max-width: 52rem) {
+  main { padding: 2rem 0 }
+  .policy, .support { grid-template-columns: minmax(0, 1fr) }
+  .policy nav { position: static; max-height: none }
+  .policy nav a { padding: .46rem 0 }
+  header { padding-block: 1.1rem 1.8rem; background-position: 0 0; background-size: 107% 100% }
+  header p { max-width: 100% }
+  h1 { margin-top: 2rem }
+  .contact { padding: 1.35rem }
+  .brand { font-size: 1.15rem; gap: .5rem }
+  .brand img { width: 36px; height: 36px }
+}
+@media print {
+  header, body, .contact { background: white; color: black }
+  header nav, main nav, footer { display: none }
+  main { display: block }
+  h2 { break-after: avoid }
+}
+@media (max-width: 32rem) {
+  footer { gap: .75rem; font-size: .9rem }
+  header p { max-width: 80% }
+}
+.home { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)) }
+.home p { margin-bottom: 0 }
